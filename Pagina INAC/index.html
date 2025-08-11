@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instituto Nacional de Antiguo Cuscatlán - INAC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos CSS específicos para el carrusel */
+        .carousel-container {
+            position: relative;
+            width: 100%;
+            height: 400px; /* Puedes ajustar la altura según tus necesidades */
+            overflow: hidden;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .carousel-slide {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            display: none;
+            transition: opacity 0.5s ease-in-out;
+            opacity: 0;
+        }
+        
+        .carousel-slide.active {
+            display: block;
+            opacity: 1;
+        }
+
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Esto asegura que la imagen cubra todo el espacio sin distorsionarse */
+        }
+
+        .carousel-text {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            color: white;
+            padding: 15px;
+            text-align: center;
+            font-size: 1.2em;
+        }
+
+        /* Controles de navegación del carrusel */
+        .carousel-btn {
+            cursor: pointer;
+            position: absolute;
+            top: 50%;
+            width: auto;
+            margin-top: -22px;
+            padding: 16px;
+            color: white;
+            font-weight: bold;
+            font-size: 20px;
+            transition: 0.6s ease;
+            border-radius: 0 3px 3px 0;
+            user-select: none;
+            background-color: rgba(0, 0, 0, 0.4);
+        }
+
+        .prev {
+            left: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .next {
+            right: 0;
+            border-radius: 3px 0 0 3px;
+        }
+
+        .carousel-btn:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Puntos de navegación */
+        .dot-container {
+            text-align: center;
+            padding: 10px;
+            background-color: #f5f5dc;
+        }
+
+        .dot {
+            cursor: pointer;
+            height: 15px;
+            width: 15px;
+            margin: 0 2px;
+            background-color: #bbb;
+            border-radius: 50%;
+            display: inline-block;
+            transition: background-color 0.6s ease;
+        }
+
+        .active-dot, .dot:hover {
+            background-color: #5d0f19;
+        }
+
+        /* Hero section (contenedor principal) */
+        .hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .hero h2 {
+            margin-top: 20px;
+        }
+
+        /* EASTER EGG CSS */
+        .secret-message {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            background-color: #5d0f19;
+            color: white;
+            padding: 20px 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            font-family: 'Montserrat', sans-serif;
+            font-size: 1.5em;
+            text-align: center;
+            z-index: 1000;
+            display: none; /* Inicia oculto */
+        }
+        /* EASTER EGG CSS Footer */
+        .subtle-link {
+            position: fixed; /* O 'absolute' si prefieres que se mueva con el scroll del footer */
+            bottom: 10px;
+            right: 10px;
+            font-size: 0.7em;
+            color: #aaa; /* Color gris para que sea sutil */
+            z-index: 999;
+        }
+
+        .subtle-link a {
+            color: #aaa; /* Mismo color para el enlace */
+            text-decoration: none; /* Quitamos el subrayado */
+        }
+
+        .subtle-link a:hover {
+            color: #5d0f19; /* Un color un poco más visible al pasar el mouse */
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <a href="index.html" id="logo-link"> <img src="img/logo1.png" alt="Logo del INAC">
+                </a>
+            </div>
+            <div class="site-title">
+                <h1>Instituto Nacional de Antiguo Cuscatlán</h1>
+                <p>¡Formando el futuro de El Salvador!</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="opciones-bachilleratos.html">Bachilleratos</a></li>
+                <li><a href="#admision">Admisión</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+    
+    <div id="secret-message" class="secret-message">
+        ¡Felicitaciones, descubriste nuestro secreto! <br>
+        ¡Somos una familia en el INAC!
+    </div>
+    <div class="container main-content">
+        <section id="inicio" class="hero">
+            <div class="carousel-container">
+                <div class="carousel-slide active">
+                    <img src="img/Eslogan.png" alt="Eslogan del INAC">
+                    <div class="carousel-text">¿Estas listo para unirte a la familia INAC?.</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/imagen1.jpg" alt="Imagen 2 del INAC">
+                    <div class="carousel-text">Intramuros 2025.</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/imagen2.jpg" alt="Imagen 3 del INAC">
+                    <div class="carousel-text">Acto Civico 2024.</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/imagen3.jpg" alt="Imagen 4 del INAC">
+                    <div class="carousel-text">Acto de graduacion 2024.</div>
+                </div>
+                <div class="carousel-slide">
+                    <img src="img/imagen4.jpg" alt="Imagen 5 del INAC">
+                    <div class="carousel-text">Simulacro de evacuacion ante situaciones de riesgo.</div>
+                </div>
+
+                <a class="carousel-btn prev" onclick="changeSlide(-1)">&#10094;</a>
+                <a class="carousel-btn next" onclick="changeSlide(1)">&#10095;</a>
+            </div>
+
+            <div class="dot-container">
+                <span class="dot active-dot" onclick="currentSlide(0)"></span>
+                <span class="dot" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+                <span class="dot" onclick="currentSlide(4)"></span>
+            </div>
+            
+            <h2>Bienvenidos</h2>
+            <p>Descubre un mundo de oportunidades para tu futuro. En el INAC, te preparamos para los desafíos del mañana.</p>
+            <a href="opciones-bachilleratos.html" class="btn">Explora nuestros bachilleratos</a>
+        </section>
+
+        <section id="sobre-nosotros" class="section">
+            <h2>Sobre Nosotros</h2>
+            <p>El Instituto Nacional de Antiguo Cuscatlán, con una trayectoria de excelencia, se dedica a la formación integral de jóvenes salvadoreños.</p>
+            
+            <div style="margin-top: 30px; text-align: left;">
+                <h3>Nuestra Misión</h3>
+                <p>Ofrecer una educación integral y de calidad, enfocada en el desarrollo de competencias académicas, técnicas y humanas. Nos dedicamos a formar jóvenes salvadoreños con valores éticos, pensamiento crítico y las habilidades necesarias para enfrentar los desafíos del futuro, contribuyendo activamente al progreso de nuestra sociedad.</p>
+
+                <h3>Nuestra Visión</h3>
+                <p>Ser reconocidos como una institución líder en El Salvador, destacando por nuestra excelencia académica, innovación educativa y el éxito de nuestros egresados. Aspiramos a ser un referente en la formación de profesionales competentes y ciudadanos comprometidos, que impacten positivamente en el desarrollo económico, social y cultural de nuestro país.</p>
+            </div>
+        </section>
+
+        <section id="bachilleratos" class="section">
+            <h2>Nuestros Bachilleratos</h2>
+            <p>Ofrecemos una variedad de opciones para que elijas el camino que mejor se adapte a tus intereses y metas profesionales.</p>
+            <a href="opciones-bachilleratos.html" class="btn">Ver todas las opciones</a>
+        </section>
+
+        <section id="admision" class="section">
+            <h2>Proceso de Admisión</h2>
+            <p>¿Quieres formar parte de nuestra comunidad? Conoce los requisitos y fechas importantes para inscribirte en el INAC.</p>
+            <p><strong>Fechas importantes:</strong></p>
+            <ul>
+                <li>Convocatoria 2026 : Próximamente </li>
+            </ul>
+            <a href="#" class="btn secondary-btn">Descarga el formulario de admisión aquí</a>
+        </section>
+
+        <section id="contacto" class="section">
+            <h2>Contacto</h2>
+            <p><strong>Dirección:</strong> Avenida Cesarita Esparza #7 Antiguo Cuscatlan, La Libertad</p>
+            <p><strong>Teléfono:</strong> 2243 4845</p>
+            <p><strong>Email:</strong> institutonacionaldeantiguocusc@gmail.com</p>
+        </section>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Instituto Nacional de Antiguo Cuscatlán. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    
+    <div class="subtle-link">
+        <a href="https://www.youtube.com/watch?v=dQw4w9WgXcQ&si=YR33bd5nJs4J-rGg&embeds_referring_euri=https%3A%2F%2Fwww.bing.com%2F&embeds_referring_origin=https%3A%2F%2Fwww.bing.com&source_ve_path=MTY0OTksMjg2NjQsMTY0NTA2&feature=youtu.be" target="_blank">
+            creada por Gerardo Varela y un amigo muy sabio
+        </a>
+    </div>
+
+    <script>
+        let slideIndex = 0;
+        const slides = document.querySelectorAll('.carousel-slide');
+        const dots = document.querySelectorAll('.dot');
+        const totalSlides = slides.length;
+
+        function showSlides() {
+            for (let i = 0; i < totalSlides; i++) {
+                slides[i].classList.remove('active');
+                dots[i].classList.remove('active-dot');
+            }
+            slides[slideIndex].classList.add('active');
+            dots[slideIndex].classList.add('active-dot');
+        }
+
+        function changeSlide(n) {
+            slideIndex += n;
+            if (slideIndex >= totalSlides) {
+                slideIndex = 0;
+            }
+            if (slideIndex < 0) {
+                slideIndex = totalSlides - 1;
+            }
+            showSlides();
+        }
+
+        function currentSlide(n) {
+            slideIndex = n;
+            showSlides();
+        }
+
+        let slideInterval = setInterval(() => changeSlide(1), 5000);
+
+        function resetInterval() {
+            clearInterval(slideInterval);
+            slideInterval = setInterval(() => changeSlide(1), 5000);
+        }
+
+        const buttons = document.querySelectorAll('.carousel-btn, .dot');
+        buttons.forEach(button => {
+            button.addEventListener('click', resetInterval);
+        });
+
+        showSlides();
+
+        // EASTER EGG SCRIPT
+        let clickCount = 0;
+        const clickThreshold = 5; // Número de clics para activar
+        const logoLink = document.getElementById('logo-link');
+        const secretMessage = document.getElementById('secret-message');
+        let timeoutId;
+
+        if (logoLink) {
+            logoLink.addEventListener('click', (event) => {
+                event.preventDefault(); // Evita que el enlace recargue la página inmediatamente
+                clickCount++;
+                
+                // Muestra el mensaje si se alcanza el umbral de clics
+                if (clickCount >= clickThreshold) {
+                    secretMessage.style.display = 'block';
+                    
+                    // Oculta el mensaje después de 5 segundos y reinicia el contador
+                    clearTimeout(timeoutId);
+                    timeoutId = setTimeout(() => {
+                        secretMessage.style.display = 'none';
+                        clickCount = 0;
+                    }, 5000);
+                }
+            });
+        }
+    </script>
+</body>
+</html>

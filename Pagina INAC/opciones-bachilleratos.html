@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Opciones en Bachilleratos - INAC</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <style>
+        /* Estilos específicos para la presentación de bachilleratos */
+        .bachillerato-info {
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            margin-bottom: 50px;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .bachillerato-info.reverse {
+            flex-direction: row-reverse;
+        }
+
+        .bachillerato-info img {
+            width: 40%;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+
+        .bachillerato-text {
+            width: 60%;
+        }
+
+        .bachillerato-text h3 {
+            color: #5d0f19;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8em;
+            margin-top: 0;
+        }
+        
+        @media (max-width: 768px) {
+            .bachillerato-info {
+                flex-direction: column;
+                text-align: center;
+            }
+            .bachillerato-info img, .bachillerato-text {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container header-content">
+            <div class="logo">
+                <img src="img/logo1.png" alt="Logo del INAC">
+            </div>
+            <div class="site-title">
+                <h1>Instituto Nacional de Antiguo Cuscatlán</h1>
+                <p>¡Formando el futuro de El Salvador!</p>
+            </div>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="index.html#sobre-nosotros">Sobre Nosotros</a></li>
+                <li><a href="opciones-bachilleratos.html">Bachilleratos</a></li>
+                <li><a href="index.html#admision">Admisión</a></li>
+                <li><a href="index.html#contacto">Contacto</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container main-content">
+        <section class="section">
+            <a href="index.html" class="btn secondary-btn" style="margin-bottom: 20px;">&laquo; Volver al Inicio</a>
+            <h2>Nuestras Opciones en Bachilleratos</h2>
+            <p>En el INAC, ofrecemos una variedad de bachilleratos diseñados para darte las herramientas y conocimientos que necesitas para tu futuro académico y profesional.</p>
+        </section>
+
+        <div class="bachillerato-info">
+            <img src="img/bachillerato_general.jpg" alt="Imagen de Bachillerato General">
+            <div class="bachillerato-text">
+                <h3>Bachillerato General</h3>
+                <p>Adquiere una base académica sólida y diversificada que te preparará para cualquier carrera universitaria. Este bachillerato fomenta el pensamiento crítico y las habilidades de investigación, abriéndote un amplio abanico de posibilidades para tu futuro profesional.</p>
+                <a href="index.html#admision" class="btn secondary-btn">Admisión</a>
+            </div>
+        </div>
+
+        <div class="bachillerato-info reverse">
+            <img src="img/bachillerato_contable.jpg" alt="Imagen de Bachillerato Técnico en Contaduría">
+            <div class="bachillerato-text">
+                <h3>Bachillerato Técnico en Contaduría</h3>
+                <p>Desarrolla las competencias necesarias para el mundo de las finanzas y la administración. Aprenderás a gestionar registros contables, analizar estados financieros y aplicar principios de auditoría, preparándote para trabajar en empresas o continuar estudios superiores en economía y finanzas.</p>
+                <a href="index.html#admision" class="btn secondary-btn">Admisión</a>
+            </div>
+        </div>
+
+        <div class="bachillerato-info">
+            <img src="img/bachillerato_software.jpg" alt="Imagen de Bachillerato Técnico en Software">
+            <div class="bachillerato-text">
+                <h3>Bachillerato Técnico en Software</h3>
+                <p>Sumérgete en el apasionante mundo de la tecnología. En este bachillerato, aprenderás a diseñar, desarrollar y mantener aplicaciones de software. Adquirirás habilidades en programación, bases de datos y desarrollo web, que son altamente demandadas en la industria tecnológica.</p>
+                <a href="index.html#admision" class="btn secondary-btn">Admisión</a>
+            </div>
+        </div>
+        
+        <div class="bachillerato-info reverse">
+            <img src="img/bachillerato_salud.jpg" alt="Imagen de Bachillerato Técnico en Atención Primaria en Salud">
+            <div class="bachillerato-text">
+                <h3>Bachillerato Técnico en Atención Primaria en Salud</h3>
+                <p>Si te apasiona el servicio y la salud, este es tu camino. Te formaremos en conocimientos esenciales de salud preventiva, primeros auxilios y atención comunitaria. Serás un profesional clave para promover el bienestar en tu comunidad y podrás continuar tu formación en áreas como enfermería o medicina.</p>
+                <a href="index.html#admision" class="btn secondary-btn">Admisión</a>
+            </div>
+        </div>
+
+        <div class="bachillerato-info">
+            <img src="img/bachillerato_distancia.jpg" alt="Imagen de Bachillerato General a Distancia">
+            <div class="bachillerato-text">
+                <h3>Bachillerato General a Distancia</h3>
+                <p>Estudia a tu propio ritmo y desde donde te encuentres. Nuestro bachillerato a distancia te ofrece flexibilidad sin sacrificar la calidad educativa. Es ideal para aquellos con responsabilidades laborales o personales que desean obtener su título con el mismo nivel de exigencia y respaldo que el programa presencial.</p>
+                <a href="index.html#admision" class="btn secondary-btn">Admisión</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 Instituto Nacional de Antiguo Cuscatlán. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
